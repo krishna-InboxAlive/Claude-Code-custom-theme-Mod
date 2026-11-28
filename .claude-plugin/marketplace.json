@@ -1,5 +1,6 @@
 {
   "name": "ocean-drizzle",
-  "owner": { "name": "Ocean Drizzle" },
+  "description": "Ocean Drizzle, a Claude Code custom theme mod: time-of-day ocean colors with rain that follows weekly usage.",
+  "owner": { "name": "krishna-InboxAlive", "url": "https://github.com/krishna-InboxAlive" },
   "plugins": [{ "name": "ocean-drizzle", "source": "./" }]
 }

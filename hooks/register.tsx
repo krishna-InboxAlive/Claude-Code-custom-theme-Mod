@@ -7,10 +7,8 @@ import { rainScene } from './rain.js'
 // Ocean Drizzle: the look follows the local hour (five phases), and weekly
 // usage sets the drizzle: the accent color and how hard the rain falls.
 
-// Local time is India Standard Time, UTC+5:30 all year, whatever clock the
-// mod's own environment keeps.
-const IST_OFFSET_MS = 330 * 60_000
-const localHour = (epochMs: number) => new Date(epochMs + IST_OFFSET_MS).getUTCHours()
+// The phases follow the hour on the computer's own clock, in its own time zone.
+const localHour = (epochMs: number) => new Date(epochMs).getHours()
 
 let weeklyPercent: number | undefined
 let shownKey: string | undefined
@@ -26,7 +24,7 @@ async function apply($: EngineInterface) {
 
   // Say what the theme sees, so the phase and rain can be checked at a glance.
   const usage = weeklyPercent === undefined ? 'weekly usage unknown' : `${weeklyPercent}% weekly`
-  $.ui.status(`Ocean Drizzle · ${phase.name} (${String(hour).padStart(2, '0')}h IST) · ${tier?.name ?? 'Light drizzle'} (${usage})`)
+  $.ui.status(`Ocean Drizzle · ${phase.name} (${String(hour).padStart(2, '0')}h) · ${tier?.name ?? 'Light drizzle'} (${usage})`)
 
   if (key === shownKey) return
   shownKey = key
