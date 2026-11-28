@@ -1,0 +1,5 @@
+{
+  "name": "ocean-drizzle",
+  "owner": { "name": "Ocean Drizzle" },
+  "plugins": [{ "name": "ocean-drizzle", "source": "./" }]
+}
