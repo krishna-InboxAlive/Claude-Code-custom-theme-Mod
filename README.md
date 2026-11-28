@@ -51,3 +51,7 @@ Start a new session to see the theme.
 - The phases follow your computer's local time and time zone.
 - Rain is drawn in the desktop and mobile apps. With reduced motion turned on, the drops stand still.
 - Tune the rain (drop count, speed, slant) per usage level in `hooks/rain.js`.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
