@@ -39,7 +39,12 @@ async function apply($: EngineInterface) {
     backdrop: { scene: key, glass: { blur: 0, tint: phase.bg, opacity: 0.45 } },
   })
 
-  if (!set.isDrawn) $.ui.status(`Ocean Drizzle: ${set.reason}`)
+  // A look that didn't draw (no window attached yet, as when a session is
+  // started from a phone) counts as not shown, so the next check sets it again.
+  if (!set.isDrawn) {
+    shownKey = undefined
+    $.ui.status(`Ocean Drizzle: ${set.reason}`)
+  }
 }
 
 export const register: Register = on => {
@@ -53,6 +58,14 @@ export const register: Register = on => {
     await apply($)
     // Check the hour once a minute; only a phase or rain change repaints.
     $.clock.every(60_000, () => void apply($))
+    return next(e)
+  })
+
+  // A window joining later (the desktop app opening a session started
+  // elsewhere) gets the look set again for it, at once.
+  on('session.attach', async ($, e, next) => {
+    shownKey = undefined
+    await apply($)
     return next(e)
   })
 
