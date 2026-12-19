@@ -2,6 +2,10 @@
 
 A theme for the Claude desktop and mobile apps that follows the time of day and turns your weekly usage into rain.
 
+![Ocean Drizzle: rain over the ocean from pale morning mist to deep night, growing heavier](assets/preview.png)
+
+*The backdrop at four times of day and four usage levels, drawn by the theme's own scene code. In the app it is animated and sits behind your chat.*
+
 ## Time of day
 
 | Local time | Phase | Background | Main text | Accent |
